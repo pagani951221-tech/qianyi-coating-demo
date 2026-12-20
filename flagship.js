@@ -33,8 +33,8 @@
     rail: [...steps.querySelectorAll('.rail li')],
     bar: steps.querySelector('.st-bar i'), cur: -1
   };
-  function runSteps() {
-    const r = steps.getBoundingClientRect(), vh = innerHeight, n = S.slides.length;
+  function runSteps(r) {
+    const vh = innerHeight, n = S.slides.length;
     // 進場：畫框從圓角小框打開成整框
     const enter = ease(clamp(1 - r.top / vh));
     const ins = (1 - enter) * 12;
@@ -61,24 +61,33 @@
 
   // ── 場景二：故事時間軸，直的捲動變成橫的移動 ──
   const road = document.querySelector('[data-pin=road]');
-  const R = road && { track: road.querySelector('.track'), meter: road.querySelector('.road-meter b'), card: road.querySelector('.card img'), dist: 0 };
+  const R = road && { track: road.querySelector('.track'), meter: road.querySelector('.road-meter b'), card: road.querySelector('.card img'), dist: 0, tx: 0 };
   function sizeRoad() {
     R.dist = Math.max(0, R.track.scrollWidth - innerWidth);
     road.style.setProperty('--rh', (R.dist + innerHeight * 1.15) + 'px');
     R.track.style.setProperty('--tw', R.track.scrollWidth + 'px');
   }
-  function runRoad() {
-    const r = road.getBoundingClientRect(), vh = innerHeight;
-    const p = clamp(-r.top / Math.max(1, r.height - vh));
-    R.track.style.transform = `translate3d(${-R.dist * p}px,0,0)`;
+  function runRoad(r, cr) {
+    const vh = innerHeight;
+    const p = clamp(-r.top / Math.max(1, r.height - vh)), tx = -R.dist * p;
+    R.track.style.transform = `translate3d(${tx}px,0,0)`;
     R.meter.style.transform = `scaleX(${p})`;
-    if (R.card) { const cr = R.card.getBoundingClientRect(); const c = (cr.left + cr.width / 2) / innerWidth - .5; R.card.style.setProperty('--ry', (c * -36).toFixed(1) + 'deg') }
+    // 卡片位置用改之前量的值推算，不在寫入 transform 後再量（避免每格強迫重排）
+    if (cr) { const c = (cr.left + tx - R.tx + cr.width / 2) / innerWidth - .5; R.card.style.setProperty('--ry', (c * -36).toFixed(1) + 'deg') }
+    R.tx = tx;
   }
 
   if (PIN) {
     if (road) { sizeRoad(); addEventListener('resize', sizeRoad); document.fonts && document.fonts.ready.then(sizeRoad); addEventListener('load', sizeRoad) }
     let tk = 0;
-    const frame = () => { tk = 0; if (steps) runSteps(); if (road) runRoad() };
+    // 先把要量的位置一次量完再寫樣式；離畫面很遠的場景不算
+    const near = r => r.bottom > -innerHeight && r.top < innerHeight * 2;
+    const frame = () => {
+      tk = 0;
+      const sr = steps && steps.getBoundingClientRect(), rr = road && road.getBoundingClientRect(), cr = R && R.card && R.card.getBoundingClientRect();
+      if (sr && near(sr)) runSteps(sr);
+      if (rr && near(rr)) runRoad(rr, cr);
+    };
     addEventListener('scroll', () => { if (!tk) tk = requestAnimationFrame(frame) }, { passive: true });
     addEventListener('resize', () => { if (!tk) tk = requestAnimationFrame(frame) });
     frame();
