@@ -1,6 +1,6 @@
 // 換風格：五個頁面互相切換。放在頁面最上面一條細細的列，不浮在內容上。
 {
-  const S=[['index.html','招牌'],['s-street.html','平順街'],['s-polish.html','拋光'],['s-diary.html','日誌'],['s-opening.html','喬遷']];
+  const S=[['flagship.html','旗艦'],['index.html','招牌'],['s-street.html','平順街'],['s-polish.html','拋光'],['s-diary.html','日誌'],['s-opening.html','喬遷']];
   const here=(location.pathname.split('/').pop()||'index.html');
   const bar=document.createElement('nav');
   bar.setAttribute('aria-label','換風格');
@@ -10,7 +10,7 @@
   document.body.prepend(bar);
 }
 // 往下捲時，每段內容淡入滑上來（首屏不動；減少動態或舊瀏覽器就直接顯示）
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+if(!document.documentElement.hasAttribute('data-flag')&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const st=document.createElement('style');
   st.textContent='.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}.rv.rv-in{opacity:1;transform:none}';
   document.head.append(st);
