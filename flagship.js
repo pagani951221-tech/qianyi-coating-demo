@@ -3,6 +3,9 @@
 (() => {
   const html = document.documentElement, PIN = html.classList.contains('pin');
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  // 手機（觸控）用輕量版：換格改成淡入淡出，不逐格重畫圓形遮罩和大陰影
+  const LITE = matchMedia('(pointer:coarse)').matches;
+  if (LITE) html.classList.add('lite');
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
   // ── 開場：真的等首屏照片和字型載好（最多 1.5 秒），再用圓形遮罩收進拋光盤 ──
@@ -38,13 +41,13 @@
     // 進場：畫框從圓角小框打開成整框
     const enter = ease(clamp(1 - r.top / vh));
     const ins = (1 - enter) * 12;
-    S.frame.style.clipPath = `inset(${ins}% ${ins}% round ${6 + (1 - enter) * 300}px)`;
+    if (!LITE) S.frame.style.clipPath = `inset(${ins}% ${ins}% round ${6 + (1 - enter) * 300}px)`;
     const p = clamp(-r.top / (r.height - vh));
     const t = p * (n - 1) * 1.08; // 最後一格多停一下
     S.slides.forEach((s, i) => {
       const img = s.querySelector('.ph>img'), cap = s.querySelector('figcaption');
       const a = i === 0 ? 1 : ease(clamp((t - (i - 1) - .45) / .55));
-      if (i) s.style.clipPath = a >= 1 ? 'none' : `circle(${a * 75}% at 50% 50%)`;
+      if (i) { if (LITE) { s.style.opacity = a.toFixed(3); s.style.clipPath = 'none' } else s.style.clipPath = a >= 1 ? 'none' : `circle(${a * 75}% at 50% 50%)` }
       const local = clamp(t - i + 1, 0, 2) / 2; // 這格從出現到被蓋掉
       if (img) img.style.transform = `scale(${1.14 - local * .12})`;
       const vis = clamp(1 - Math.abs(Math.min(t, n - 1) - i) * 1.6);

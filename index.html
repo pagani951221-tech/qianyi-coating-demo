@@ -160,6 +160,7 @@ h1{margin-top:6px}
 .pin .stage{position:sticky;top:0;height:100svh;padding-top:clamp(40px,8vh,90px);padding-bottom:clamp(40px,8vh,90px)}
 .pin .frame{display:block;aspect-ratio:16/10;width:min(100%,calc(72svh*1.6));justify-self:end;border-radius:6px;overflow:hidden;background:#0f1b27;box-shadow:0 60px 100px -60px rgba(15,27,39,.8);will-change:clip-path}
 .pin .slide{position:absolute;inset:0;clip-path:circle(0% at 50% 50%);will-change:clip-path}
+.lite .pin .frame{box-shadow:none;will-change:auto}.lite .pin .slide{clip-path:none;opacity:0;will-change:opacity}.lite .pin .slide:first-child{opacity:1}
 .pin .slide:first-child{clip-path:none}
 .pin .slide .ph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
 .pin .slide .ph>img{transform:scale(1.14);will-change:transform}
@@ -541,7 +542,7 @@ footer{position:relative;overflow:hidden;background:var(--bg);padding:clamp(70px
   <p class="f-big" aria-hidden="true">千逸</p>
 </footer>
 <a class="btn fab" href="#quote" aria-label="選項目問報價">問報價</a>
-<script src="lenis.min.js"></script><script src="smooth.js"></script>
+<script src="perf.js" defer></script><script src="lenis.min.js"></script><script src="smooth.js"></script>
 <script src="switch.js"></script>
 <script src="lux.js"></script>
 <script src="qy.js"></script>
