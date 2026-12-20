@@ -160,7 +160,7 @@ h1{margin-top:6px}
 .pin .stage{position:sticky;top:0;height:100svh;padding-top:clamp(40px,8vh,90px);padding-bottom:clamp(40px,8vh,90px)}
 .pin .frame{display:block;aspect-ratio:16/10;width:min(100%,calc(72svh*1.6));justify-self:end;border-radius:6px;overflow:hidden;background:#0f1b27;box-shadow:0 60px 100px -60px rgba(15,27,39,.8);will-change:clip-path}
 .pin .slide{position:absolute;inset:0;clip-path:circle(0% at 50% 50%);will-change:clip-path}
-.lite .pin .frame{box-shadow:none;will-change:auto}.lite .pin .slide{clip-path:none;opacity:0;will-change:opacity}.lite .pin .slide:first-child{opacity:1}
+.lite.pin .frame{box-shadow:none;will-change:auto}.lite.pin .slide{clip-path:none;opacity:0;will-change:opacity}.lite.pin .slide:first-child{opacity:1}
 .pin .slide:first-child{clip-path:none}
 .pin .slide .ph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
 .pin .slide .ph>img{transform:scale(1.14);will-change:transform}
@@ -354,7 +354,21 @@ footer{position:relative;overflow:hidden;background:var(--bg);padding:clamp(70px
 @media (max-height:860px){.scroll-cue{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>@view-transition{navigation:auto}::view-transition-old(root){animation:.25s cubic-bezier(.4,0,1,1) both vt-out}::view-transition-new(root){animation:.45s cubic-bezier(.16,1,.3,1) both vt-in}@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style>
+<style>@view-transition{navigation:auto}::view-transition-old(root){animation:.25s cubic-bezier(.4,0,1,1) both vt-out}::view-transition-new(root){animation:.45s cubic-bezier(.16,1,.3,1) both vt-in}@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}/* 支援捲動動畫的瀏覽器：時間軸位移、進度條、手機換格都由瀏覽器跟著捲動算 */
+@supports (animation-timeline: view()){
+.sdt.pin .road{view-timeline:--road block}
+.sdt.pin .track{animation:road-x linear both;animation-timeline:--road;animation-range:contain 0% contain 100%}
+.sdt.pin .road-meter b{animation:road-m linear both;animation-timeline:--road;animation-range:contain 0% contain 100%}
+.sdt [data-pin=steps]{view-timeline:--steps block}
+.sdt.lite.pin .slide:not(:first-child){animation:sl-in ease-in-out both;animation-timeline:--steps}
+.sdt.lite.pin .slide:nth-child(2){animation-range:contain 10.4% contain 23.1%}
+.sdt.lite.pin .slide:nth-child(3){animation-range:contain 33.6% contain 46.3%}
+.sdt.lite.pin .slide:nth-child(4){animation-range:contain 56.7% contain 69.4%}
+.sdt.lite.pin .slide:nth-child(5){animation-range:contain 79.9% contain 92.6%}
+}
+@keyframes road-m{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sl-in{from{opacity:0}to{opacity:1}}
+</style>
 </head><body>
 <div class="intro-o" aria-hidden="true"><div class="in"><img src="img/own/logo.png" width="836" height="150" alt=""><div class="bar"><i></i></div><span class="pc num">000</span></div></div>
 <div class="cur" aria-hidden="true"></div>

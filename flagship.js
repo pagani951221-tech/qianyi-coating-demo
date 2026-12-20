@@ -6,6 +6,9 @@
   // 手機（觸控）用輕量版：換格改成淡入淡出，不逐格重畫圓形遮罩和大陰影
   const LITE = matchMedia('(pointer:coarse)').matches;
   if (LITE) html.classList.add('lite');
+  // 瀏覽器支援捲動動畫時，跟著捲動走的位移交給瀏覽器自己算（手機上不會比捲動慢半拍）
+  const SDT = window.CSS && CSS.supports('animation-timeline: view()');
+  if (SDT) html.classList.add('sdt');
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
   // ── 開場：真的等首屏照片和字型載好（最多 1.5 秒），再用圓形遮罩收進拋光盤 ──
@@ -47,9 +50,9 @@
     S.slides.forEach((s, i) => {
       const img = s.querySelector('.ph>img'), cap = s.querySelector('figcaption');
       const a = i === 0 ? 1 : ease(clamp((t - (i - 1) - .45) / .55));
-      if (i) { if (LITE) { s.style.opacity = a.toFixed(3); s.style.clipPath = 'none' } else s.style.clipPath = a >= 1 ? 'none' : `circle(${a * 75}% at 50% 50%)` }
+      if (i) { if (LITE) { if (!SDT) s.style.opacity = a.toFixed(3); s.style.clipPath = 'none' } else s.style.clipPath = a >= 1 ? 'none' : `circle(${a * 75}% at 50% 50%)` }
       const local = clamp(t - i + 1, 0, 2) / 2; // 這格從出現到被蓋掉
-      if (img) img.style.transform = `scale(${1.14 - local * .12})`;
+      if (img && !LITE) img.style.transform = `scale(${1.14 - local * .12})`;
       const vis = clamp(1 - Math.abs(Math.min(t, n - 1) - i) * 1.6);
       cap.style.setProperty('--op', vis.toFixed(3));
       cap.style.setProperty('--ty', ((1 - vis) * 24).toFixed(1) + 'px');
@@ -69,14 +72,14 @@
     R.dist = Math.max(0, R.track.scrollWidth - innerWidth);
     road.style.setProperty('--rh', (R.dist + innerHeight * 1.15) + 'px');
     R.track.style.setProperty('--tw', R.track.scrollWidth + 'px');
+    if (SDT) (R.kf || (R.kf = document.head.appendChild(document.createElement('style')))).textContent = `@keyframes road-x{from{transform:translate3d(0,0,0)}to{transform:translate3d(${-R.dist}px,0,0)}}`;
   }
   function runRoad(r, cr) {
     const vh = innerHeight;
     const p = clamp(-r.top / Math.max(1, r.height - vh)), tx = -R.dist * p;
-    R.track.style.transform = `translate3d(${tx}px,0,0)`;
-    R.meter.style.transform = `scaleX(${p})`;
+    if (!SDT) { R.track.style.transform = `translate3d(${tx}px,0,0)`; R.meter.style.transform = `scaleX(${p})` }
     // 卡片位置用改之前量的值推算，不在寫入 transform 後再量（避免每格強迫重排）
-    if (cr) { const c = (cr.left + tx - R.tx + cr.width / 2) / innerWidth - .5; R.card.style.setProperty('--ry', (c * -36).toFixed(1) + 'deg') }
+    if (cr) { const c = (cr.left + (SDT ? 0 : tx - R.tx) + cr.width / 2) / innerWidth - .5; R.card.style.setProperty('--ry', (c * -36).toFixed(1) + 'deg') }
     R.tx = tx;
   }
 
