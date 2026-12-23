@@ -46,9 +46,9 @@ footer{background:var(--b);color:#fff;padding:clamp(40px,5vw,80px) var(--gut) 40
 .fi{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:20px 40px}.fi span{display:block;font-size:16px}.fi a{font-weight:700;text-underline-offset:5px;display:inline-block;min-height:44px}.cr{margin-top:44px;font-size:15px;max-width:52em}
 @media(max-width:900px){
  .bar{gap:0}.bar nav{display:none}.call{padding:0 18px}
- .hero{height:auto;min-height:0}.sign{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;font-size:21.5vw;padding:.2em .14em .24em;row-gap:.06em}
- .film{flex:none;aspect-ratio:.93}.film video{object-position:50% 50%}.again{bottom:14px;right:14px}
- .foot{position:static;display:grid;background:none;padding:24px var(--gut) 0;gap:18px}.foot p{padding:0}
+ .hero{height:auto;min-height:calc(100svh - 44px)}.sign{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;font-size:21.5vw;padding:.2em .14em .24em;row-gap:.06em}
+ .film{flex:1 0 62vw}.film video{object-position:50% 50%}.again{bottom:14px;right:14px}
+ .foot{position:static}.foot p{flex:1;padding:14px 10px 14px var(--gut);font-size:16px;line-height:1.7;letter-spacing:0}.foot .btn{padding:0 16px;font-size:18px}
  .view{aspect-ratio:1.05}.two{gap:0}.two p{padding:18px 12px 0 var(--gut);font-size:17px}.two b{font-size:24px}
  .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.seg label{justify-content:center;padding:0}
  #f{grid-template-columns:1fr;gap:44px}.sv label{grid-template-columns:1fr;padding:16px var(--gut) 18px}.sv span{justify-self:start;text-align:left}.rest{padding:0 var(--gut)}
