@@ -5,9 +5,11 @@
   const bar=document.createElement('nav');
   bar.setAttribute('aria-label','換風格');
   bar.style.cssText='display:flex;align-items:center;gap:4px;overflow-x:auto;padding:0 max(12px,calc((100vw - 1280px)/2 + 18px));background:#17324E;color:#CBD7E4;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap;scrollbar-width:none';
-  bar.innerHTML='<span style="padding-right:10px">示範・換風格</span>'+S.map(([f,n])=>
-    `<a href="${f}" style="display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:${f===here?'#fff':'#CBD7E4'};text-decoration:${f===here?'underline':'none'};text-underline-offset:6px;text-decoration-thickness:2px"${f===here?' aria-current="page"':''}>${n}</a>`).join('');
+  bar.innerHTML='<span style="flex:none;padding-right:10px">示範・換風格</span>'+S.map(([f,n])=>
+    `<a href="${f}" style="flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:${f===here?'#fff':'#CBD7E4'};text-decoration:${f===here?'underline':'none'};text-underline-offset:6px;text-decoration-thickness:2px"${f===here?' aria-current="page"':''}>${n}</a>`).join('');
   document.body.prepend(bar);
+  const on=bar.querySelector('[aria-current]');
+  if(on)bar.scrollLeft=on.offsetLeft-(bar.clientWidth-on.offsetWidth)/2; // 手機一次放不下，先捲到目前這個風格
 }
 // 往下捲時，每段內容淡入滑上來（首屏不動；減少動態或舊瀏覽器就直接顯示）
 if(!document.documentElement.hasAttribute('data-flag')&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
