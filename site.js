@@ -6,7 +6,7 @@ ag.addEventListener('click',()=>{ag.hidden=true;H.currentTime=0;play(H)});
 // 招牌捲出去以後，上面換成小招牌
 seen($('.sign'),on=>$('.bar').classList.toggle('on',!on));
 // 檢查燈：影片自己來回走；滑鼠移過去或手指左右拖，燈就跟著走（影片前半段＝燈從左到右）
-const D=clip('m/d',{loop:true}),view=$('#view');view.append(D);near(view,()=>load(D));let hold=false,on=false,tg=0,k=0;
+const D=clip('m/d',{loop:true}),view=$('#view');view.append(D);H.addEventListener('ended',()=>load(D),{once:true});near(view,()=>load(D),'200px');let hold=false,on=false,tg=0,k=0;
 const A=SM?.17:0,B=SM?.66:1,seek=()=>{if(!D.seeking&&D.duration&&Math.abs(D.currentTime-tg)>.008)D.currentTime=tg};D.addEventListener('seeked',()=>hold&&seek());
 const put=q=>{k=clamp(q);tg=k*(D.duration/2-.03||0);view.setAttribute('aria-valuenow',Math.round(k*100));seek()},at=e=>{const r=view.getBoundingClientRect();put((A+B*(e.clientX-r.left)/r.width-.26)/.48)};
 const free=()=>{hold=false;if(on&&!RM)play(D)};seen(view,v=>{on=v;if(v&&!hold&&!RM)play(D);else D.pause()});
